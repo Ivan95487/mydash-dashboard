@@ -1,0 +1,17 @@
+{
+  "widgets": [
+    "clock",
+    "weather",
+    "notes",
+    "todo",
+    "pomodoro",
+    "quotes",
+    "currency",
+    "worldclock",
+    "daybg"
+  ],
+  "settings": {
+    "theme": "light",
+    "city": "Moscow"
+  }
+}

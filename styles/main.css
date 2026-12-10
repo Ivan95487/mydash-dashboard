@@ -1,0 +1,529 @@
+:root,
+.theme-light {
+  --bg: #f0f2f5;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --input-bg: #f9fafb;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.theme-dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --card-bg: #1e293b;
+  --border: #334155;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --input-bg: #0f172a;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.theme-gold {
+  --bg: #f7edc9;
+  --text: #3b2f0b;
+  --text-muted: #7a6a35;
+  --card-bg: #fff8e1;
+  --border: #e3cd85;
+  --accent: #9a6f00;
+  --accent-hover: #7d5a00;
+  --input-bg: #fffbee;
+  --shadow: 0 1px 3px rgba(122, 90, 0, 0.18);
+}
+
+.theme-birch {
+  --bg: #eef0e6;
+  --text: #2b2f26;
+  --text-muted: #6b7262;
+  --card-bg: #fbfbf6;
+  --border: #d5d9c6;
+  --accent: #5a7545;
+  --accent-hover: #476034;
+  --input-bg: #f4f6ec;
+  --shadow: 0 1px 3px rgba(60, 70, 40, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.app-logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+#theme-select {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+#theme-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.widget-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.widget-card--dragging {
+  opacity: 0.5;
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.widget-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem 0;
+}
+
+.widget-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.widget-handle:active {
+  cursor: grabbing;
+}
+
+.widget-body {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.error-message {
+  grid-column: 1 / -1;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Clock widget */
+.clock-time {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.clock-date {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Weather widget */
+.weather-temp {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.weather-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.weather-city {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.weather-loading,
+.weather-error {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Notes widget */
+.notes-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.notes-textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Todo widget */
+.todo-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.todo-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.todo-list {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.todo-item--done .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-delete {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.125rem 0.5rem;
+}
+
+.todo-delete:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.todo-counter {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Pomodoro widget */
+.pomodoro-mode {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.pomodoro-time {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.pomodoro-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pomodoro-count {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Quotes widget */
+.quotes-text {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.quotes-author {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.quotes-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.quotes-text:empty,
+.quotes-author:empty,
+.quotes-error:empty {
+  display: none;
+}
+
+.quotes-error + button,
+.quotes-author + button {
+  margin-top: 0.75rem;
+}
+
+/* Currency widget */
+.currency-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.currency-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.currency-select {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.currency-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.currency-list {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.currency-code {
+  color: var(--text-muted);
+}
+
+.currency-value {
+  font-weight: 600;
+}
+
+.currency-date {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.currency-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.currency-error:empty,
+.currency-date:empty {
+  display: none;
+}
+/* World clock widget */
+.worldclock-list {
+  list-style: none;
+}
+
+.worldclock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.worldclock-city {
+  font-weight: 600;
+}
+
+.worldclock-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.worldclock-time {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Day photo widget */
+.daybg-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--input-bg);
+}
+
+.daybg-caption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.daybg-error {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.daybg-error:empty {
+  display: none;
+}
+
+/* App polish and responsive behavior */
+html {
+  min-width: 320px;
+  background: var(--bg);
+  color-scheme: light;
+}
+
+html.theme-dark { color-scheme: dark; }
+
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.widget-card {
+  min-width: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.widget-handle {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.widget-handle:active { cursor: grabbing; }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-footer {
+  padding: 1.5rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  #app { padding: 1rem; }
+  .app-header { align-items: flex-start; gap: 1rem; }
+  .app-logo { font-size: 1.5rem; }
+  .theme-picker { flex-wrap: wrap; justify-content: flex-end; }
+  .widget-grid { grid-template-columns: minmax(0, 1fr); }
+  .pomodoro-controls { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
